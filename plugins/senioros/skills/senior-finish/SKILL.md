@@ -1,6 +1,9 @@
 ---
 name: senior-finish
 description: Use right before saying a substantive change is done, fixed, passing or ready, and before committing, opening a pull request or handing it off. Not for low-risk edits such as copy, labels, comments or an obvious one-file fix, where running the affected tests is the whole proof. Renaming or reshaping a field, key or type that other modules or saved data read is not low risk.
+metadata:
+  author: joshsegatt
+  tags: [verification, proof, testing, release-readiness]
 ---
 
 # Finish / Ship Gate

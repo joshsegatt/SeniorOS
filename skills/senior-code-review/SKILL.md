@@ -1,6 +1,9 @@
 ---
 name: senior-code-review
 description: Use when asked to review a diff, branch or pull request, or before merging a change of medium risk or higher, including agent-generated code. Not for explaining code or answering questions about how it works.
+metadata:
+  author: joshsegatt
+  tags: [code-review, pull-request, regressions, security]
 ---
 
 # Code Review
