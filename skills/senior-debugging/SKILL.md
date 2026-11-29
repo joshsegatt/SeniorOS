@@ -1,6 +1,9 @@
 ---
 name: senior-debugging
 description: Use when a test, build or runtime behavior fails, a feature regressed, behavior is flaky, a previous fix did not hold, or a report of wrong output or data comes in, even one that names the function to fix. Not for explaining code that works or reviewing a change without a reported failure.
+metadata:
+  author: joshsegatt
+  tags: [debugging, root-cause, regression-test, bugs]
 ---
 
 # Debugging
