@@ -1,7 +1,7 @@
 {
   "name": "senioros",
   "version": "0.11.0",
-  "description": "Engineering discipline for coding agents: risk-adaptive workflows, proof gates, project memory, and portable Agent Skills.",
+  "description": "Claude Code plugin and Agent Skills that make coding agents fix the root cause, ask before destructive commands and prove the work. Also for Codex, Cursor, OpenCode, Antigravity and Grok CLI.",
   "type": "module",
   "main": "adapters/opencode/plugin.mjs",
   "bin": {
@@ -31,12 +31,23 @@
     "node": ">=20"
   },
   "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
     "agent-skills",
     "coding-agents",
-    "claude-code",
+    "ai-coding",
     "codex",
+    "codex-plugin",
+    "cursor",
+    "opencode",
+    "antigravity",
+    "grok",
+    "code-review",
+    "debugging",
+    "root-cause",
+    "verification",
     "developer-tools",
-    "ai-engineering",
     "agentic-coding"
   ],
   "license": "Apache-2.0",

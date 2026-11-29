@@ -9,7 +9,18 @@
   "homepage": "https://github.com/joshsegatt/SeniorOS",
   "repository": "https://github.com/joshsegatt/SeniorOS",
   "license": "Apache-2.0",
-  "keywords": ["skills", "engineering", "risk", "verification", "code-review", "debugging"],
+  "keywords": [
+    "codex",
+    "agent-skills",
+    "coding-agents",
+    "debugging",
+    "root-cause",
+    "code-review",
+    "verification",
+    "guard",
+    "finish-gate",
+    "engineering"
+  ],
   "skills": "./skills/",
   "hooks": "./adapters/codex/hooks.json",
   "interface": {
@@ -18,7 +29,11 @@
     "longDescription": "SeniorOS sizes the process to the risk of each change, proves outcomes with real checks instead of claims, and reviews diffs with evidence. Includes skills for engineering, debugging, code review, finishing, project context and skill authoring.",
     "developerName": "Josh Segatt",
     "category": "Developer Tools",
-    "capabilities": ["Interactive", "Read", "Write"],
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
     "defaultPrompt": [
       "Review this branch before I merge it.",
       "This test started failing, find the cause."

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="brand/social/readme-hero.svg" alt="SeniorOS: coding agents that prove their work. On Claude Opus, for a bug reported in one module and caused in another, Opus alone fixed 0 of 15, with Superpowers 0 of 15, with SeniorOS 15 of 15." width="100%" />
+  <img src="brand/social/readme-hero.svg" alt="SeniorOS: coding agents that fix the cause. Six bug reports whose cause is in another module, two trials each: Claude Fable 5.2 alone passed 1 of 12 runs and 12 of 12 with SeniorOS; GPT-6.1 Sol in Codex CLI alone passed 0 of 12 and 12 of 12 with SeniorOS. These tasks were used to tune SeniorOS 0.11 on Claude Sonnet, not on these models." width="100%" />
 </p>
 
 <p align="center">
@@ -8,25 +8,43 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-2563eb.svg"></a>
   <a href="package.json"><img alt="Node" src="https://img.shields.io/badge/node-%3E%3D20-0f766e.svg"></a>
   <a href="evals/bench/README.md"><img alt="Bench: Fable, Opus, Sonnet, GPT, Grok, Gemini" src="https://img.shields.io/badge/bench-Fable%20%C2%B7%20Opus%20%C2%B7%20Sonnet%20%C2%B7%20GPT%20%C2%B7%20Grok%20%C2%B7%20Gemini-2F80FF.svg"></a>
+  <a href="#scored-with-nvidia-skillevaluator"><img alt="Scored with NVIDIA SkillEvaluator: 5 skills A, 1 B" src="https://img.shields.io/badge/NVIDIA%20SkillEvaluator-5%C3%97A%20%C2%B7%201%C3%97B-76B900.svg"></a>
 </p>
 
 <p align="center">
-  <strong>Skills and hooks that make coding agents fix the cause, keep your history safe and prove the work.</strong><br/>
+  <strong>A Claude Code plugin and Agent Skills pack that makes coding agents fix the cause, keep your history safe and prove the work.</strong><br/>
   Your agent loads the right skill on its own, asks before a destructive command, and cannot say "done" until your checks pass.
   Measured on Claude Fable, Opus and Sonnet, GPT, Grok and Gemini against the model alone and three other skill packs.
 </p>
 
 <p align="center">
+  <a href="#install">Install</a> ·
   <a href="#measured-not-claimed">Results</a> ·
-  <a href="#quick-start">Quick start</a> ·
+  <a href="#scored-with-nvidia-skillevaluator">SkillEvaluator</a> ·
   <a href="#how-it-works">How it works</a> ·
-  <a href="#for-vibe-coders">Vibe coders</a> ·
-  <a href="#for-senior-developers">Senior developers</a> ·
   <a href="#core-skills">Skills</a> ·
-  <a href="#proof-engine">Proof</a> ·
-  <a href="#evals">Evals</a> ·
-  <a href="#architecture">Architecture</a>
+  <a href="docs/cli.md">CLI</a> ·
+  <a href="evals/bench/README.md">Bench</a>
 </p>
+
+---
+
+## Install
+
+**Claude Code** (skills, routing rules, destructive-command guard and finish gate):
+
+```text
+/plugin marketplace add joshsegatt/SeniorOS
+/plugin install senioros@senioros
+```
+
+- **Codex:** `codex plugin marketplace add joshsegatt/SeniorOS`, then `codex plugin add senioros@senioros`
+- **OpenCode:** add `{ "plugin": ["senioros"] }` to `opencode.json`
+- **Antigravity:** `npx senioros install --target antigravity`
+- **Grok CLI:** `npx senioros install --target grok`
+- **Any of them:** `npx senioros setup` finds the agents on your machine and prints the step left for each
+
+Cursor, skills-only installs and the details for each host are in [Quick start](#quick-start).
 
 ---
 
@@ -35,7 +53,7 @@
 A live bench runs the same model on the same tasks with no pack, with [Superpowers](https://github.com/obra/superpowers), [mattpocock/skills](https://github.com/mattpocock/skills), [compound-engineering](https://github.com/EveryInc/compound-engineering-plugin) and with SeniorOS. Hidden tests and the repository state grade every run; no model judges another.
 
 <p align="center">
-  <img src="brand/social/results.svg" alt="Bench results. Claude Opus, a bug reported in one module and caused in another, 15 runs: model alone 0, Superpowers 0, mattpocock/skills 0, compound-engineering 0, SeniorOS 15. Claude Opus discipline, 24 runs: 21, 19, 21, 20 and SeniorOS 24. Grok 4.7, 26 runs: model alone 15, Superpowers 14, SeniorOS 23. Gemini Pro, 26 runs: 16, 16 and SeniorOS 21." width="100%" />
+  <img src="brand/social/results.svg" alt="Bench results, the same model on the same tasks, alone and with SeniorOS. Claude Fable 5.2: 1 of 12, then 12 of 12. GPT-6.1 Sol in Codex CLI: 0 of 12, then 12 of 12. Claude Opus, 3 held-out tasks: 0 of 15, then 15 of 15. Claude Sonnet 5.5: 0 of 18 alone and 29 of 30 with SeniorOS, in separate batches. Grok 4.7: 15 of 26, then 23 of 26. Gemini Pro: 16 of 26, then 21 of 26." width="100%" />
 </p>
 
 <details>
@@ -89,6 +107,28 @@ Every run, task and caveat (including which tasks were used to tune the pack) is
 
 **Measure your own pack.** The bench takes any Claude Code plugin as an arm (`--packs mine=you/your-pack@<commit>`), and the [leaderboard](evals/bench/LEADERBOARD.md) shows every table with its interval, its test against the model alone, its cost per pass and the commit of each pack. [SUBMITTING.md](evals/bench/SUBMITTING.md) has the commands.
 
+### Scored with NVIDIA SkillEvaluator
+
+[SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) is NVIDIA's open-source evaluator for agent skills. We ran version 1.2.1 on every SeniorOS skill, without an API key; this is our run of their tool, not a review by NVIDIA. Results: [`evals/skillevaluator/summary.json`](evals/skillevaluator/summary.json).
+
+- **Quality score:** `senior-skill-authoring` 93.8 (A); `senior-code-review`, `senior-debugging`, `senior-engineering` and `senior-finish` 92.0 (A); `senior-project-intelligence` 89.5 (B).
+- **Tier 1, 500+ static checks** (schema, quality, PII, license, Unicode, scripts, SkillSpector, Bandit, Semgrep): no critical or high finding in any skill. The run reports itself incomplete because the Gitleaks secret scanner was not installed.
+- **Harness check:** every skill loads in Claude Code, Codex, Copilot CLI, Hermes, OpenClaw and OpenCode.
+
+Reproduce it:
+
+```bash
+uv tool install --python 3.13 skillevaluator
+for s in skills/*/; do
+  skillevaluator quality-check "$s"
+  skillevaluator tier1 "$s" --no-llm
+  skillevaluator harness-check "$s"
+done
+```
+
+The live tier (an agent solving tasks with and without the skill) needs a model API key and Docker, and has not been run
+yet; the [bench](evals/bench/README.md) above is SeniorOS's own live measurement.
+
 ---
 
 ## Why SeniorOS exists
@@ -112,26 +152,8 @@ SeniorOS treats these as **engineering-system problems**, not prompt-writing pro
 ## How it works
 
 <p align="center">
-  <img src="brand/icons/engine-strip.svg" alt="Animated SeniorOS engine flow" width="92%" />
+  <img src="brand/social/how-it-works.svg" alt="How SeniorOS works inside one agent session. When the session starts, routing rules load and the agent picks the skill for the task. Before every command, a guard asks before destructive or irreversible commands, or refuses them where the host cannot ask. When the agent says done, a finish gate runs the project's typecheck, lint, tests and build; a failure sends the agent back, at most twice per change, and once per session a change of medium risk or higher gets a risk review. The agent then reports what changed, what ran, what did not and the residual risk." width="80%" />
 </p>
-
-SeniorOS pushes agent work toward a risk-adaptive loop:
-
-```text
-Goal Contract
-    ↓
-Relevant Context
-    ↓
-Risk Assessment
-    ↓
-Right-Sized Execution
-    ↓
-Proof
-    ↓
-Review
-    ↓
-Ship / Not Proven / Blocked
-```
 
 The important part is that **not every task gets the same process**.
 

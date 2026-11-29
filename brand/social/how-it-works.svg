@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040" role="img" aria-labelledby="t d">
+  <title id="t">How SeniorOS works inside one agent session</title>
+  <desc id="d">Four moments in a session. When the session starts, routing rules load and the agent picks the skill for the task. Before every command, the guard asks before destructive or irreversible commands, or refuses them where the host cannot ask. When the agent says done, the finish gate runs the project's typecheck, lint, tests and build; a failure sends the agent back to work, at most twice per change, and once per session a change of medium risk or higher gets a risk review. The agent then reports what changed, what was verified with the command and result, what was not, and the residual risk.</desc>
+  <style>
+    .ui { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+    .mono { font-family: "JetBrains Mono", Consolas, Menlo, monospace; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="1040" rx="24" fill="#07101E"/>
+  <rect x="0.5" y="0.5" width="1199" height="1039" rx="24" fill="none" stroke="#263853"/>
+
+  <text class="ui" x="72" y="96" fill="#F8FAFC" font-size="38" font-weight="700" letter-spacing="-1">Inside one agent session</text>
+  <text class="ui" x="72" y="136" fill="#94A3B8" font-size="22">Three hooks. Your agent does the work; SeniorOS decides when it is done.</text>
+
+  <!-- The session, top to bottom -->
+  <line x1="120" y1="214" x2="120" y2="930" stroke="#263853" stroke-width="2"/>
+
+  <!-- 1. Session start -->
+  <circle cx="120" cy="226" r="11" fill="#07101E" stroke="#2F80FF" stroke-width="3"/>
+  <text class="ui" x="160" y="218" fill="#94A3B8" font-size="20">You ask for a change</text>
+  <rect x="160" y="238" width="968" height="132" rx="14" fill="#263853" fill-opacity="0.22" stroke="#263853"/>
+  <text class="mono" x="192" y="280" fill="#2F80FF" font-size="20">SessionStart</text>
+  <text class="ui" x="192" y="316" fill="#F8FAFC" font-size="26" font-weight="600">The right skill for the task</text>
+  <text class="ui" x="192" y="350" fill="#94A3B8" font-size="21">A bug loads senior-debugging, risky work senior-engineering, a diff senior-code-review.</text>
+
+  <!-- 2. Every command -->
+  <circle cx="120" cy="430" r="11" fill="#07101E" stroke="#2F80FF" stroke-width="3"/>
+  <text class="ui" x="160" y="422" fill="#94A3B8" font-size="20">The agent reads, edits and runs commands</text>
+  <rect x="160" y="442" width="968" height="132" rx="14" fill="#263853" fill-opacity="0.22" stroke="#263853"/>
+  <text class="mono" x="192" y="484" fill="#2F80FF" font-size="20">PreToolUse</text>
+  <text class="ui" x="192" y="520" fill="#F8FAFC" font-size="26" font-weight="600">A guard before anything you cannot undo</text>
+  <text class="ui" x="192" y="554" fill="#94A3B8" font-size="21">Force pushes, history rewrites, recursive deletes, dropped tables: it asks, or refuses.</text>
+
+  <!-- 3. Before done -->
+  <circle cx="120" cy="634" r="11" fill="#07101E" stroke="#2F80FF" stroke-width="3"/>
+  <text class="ui" x="160" y="626" fill="#94A3B8" font-size="20">The agent says "done"</text>
+  <rect x="160" y="646" width="968" height="166" rx="14" fill="#263853" fill-opacity="0.22" stroke="#263853"/>
+  <text class="mono" x="192" y="688" fill="#2F80FF" font-size="20">Stop</text>
+  <text class="ui" x="192" y="724" fill="#F8FAFC" font-size="26" font-weight="600">A finish gate that runs your checks</text>
+  <text class="ui" x="192" y="758" fill="#94A3B8" font-size="21">Typecheck, lint, tests and build. A failure sends it back, twice at most per change.</text>
+  <text class="ui" x="192" y="790" fill="#94A3B8" font-size="21">Once per session, a medium-risk change also names how it could still be wrong.</text>
+
+  <!-- The way back: checks fail -->
+  <path d="M1128 744 H1158 V508 H1136" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <text class="ui" x="1150" y="634" fill="#F59E0B" font-size="18" font-weight="600" text-anchor="middle" transform="rotate(-90 1150 634)" dy="-14">checks fail</text>
+
+  <!-- 4. The report -->
+  <circle cx="120" cy="884" r="11" fill="#22C55E"/>
+  <text class="ui" x="160" y="876" fill="#94A3B8" font-size="20">You get the report</text>
+  <text class="mono" x="160" y="922" fill="#F8FAFC" font-size="21">PROOF BASELINE: <tspan fill="#22C55E" font-weight="600">PASS</tspan><tspan fill="#94A3B8">   ·   what changed · what ran · what did not · residual risk</tspan></text>
+
+  <text class="ui" x="72" y="996" fill="#94A3B8" font-size="18">Hooks differ by host; see docs/hosts.md. The hooks never edit your code.</text>
+</svg>

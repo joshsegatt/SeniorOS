@@ -10,8 +10,8 @@ How SeniorOS installs and runs on each coding agent. Back to the [README](../REA
 /plugin install senioros@senioros
 ```
 
-The plugin ships the skills plus two hooks: routing rules at session start and a guard that asks before destructive
-`Bash` commands. The guard is a seatbelt against an agent's mistakes, not a sandbox: a command built at run time or
+The plugin ships the skills plus three hooks: routing rules at session start, a guard that asks before destructive
+`Bash` and `PowerShell` commands, and a finish gate that runs the project's checks before the agent stops. The guard is a seatbelt against an agent's mistakes, not a sandbox: a command built at run time or
 decoded gets past it. [`tests/guard-bypass.test.ts`](../tests/guard-bypass.test.ts) lists what it catches and what is out
 of scope, with the reason. `senior install --target claude --scope project` installs the skills alone under `.claude/skills/`.
 
