@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <strong>Skills and hooks that make coding agents fix the cause, keep your history safe and prove the work.</strong><br/>
+  <strong>A Claude Code plugin and Agent Skills pack that makes coding agents fix the cause, keep your history safe and prove the work.</strong><br/>
   Your agent loads the right skill on its own, asks before a destructive command, and cannot say "done" until your checks pass.
   Measured on Claude Fable, Opus and Sonnet, GPT, Grok and Gemini against the model alone and three other skill packs.
 </p>

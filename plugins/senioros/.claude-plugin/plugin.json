@@ -12,12 +12,16 @@
   "supportUrl": "https://github.com/joshsegatt/SeniorOS/issues",
   "license": "Apache-2.0",
   "keywords": [
-    "skills",
-    "engineering",
-    "risk",
-    "verification",
+    "claude-code",
+    "agent-skills",
+    "coding-agents",
+    "debugging",
+    "root-cause",
     "code-review",
-    "debugging"
+    "verification",
+    "guard",
+    "finish-gate",
+    "engineering"
   ],
   "description": "Skills that trace a bug to its cause, size the process to the risk of each change, and review and finish with real checks. The guard and the finish gate come with the full plugin from the repository."
 }

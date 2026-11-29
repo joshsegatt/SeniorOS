@@ -12,5 +12,16 @@
   "documentationUrl": "https://github.com/joshsegatt/SeniorOS#readme",
   "supportUrl": "https://github.com/joshsegatt/SeniorOS/issues",
   "license": "Apache-2.0",
-  "keywords": ["skills", "engineering", "risk", "verification", "code-review", "debugging"]
+  "keywords": [
+    "claude-code",
+    "agent-skills",
+    "coding-agents",
+    "debugging",
+    "root-cause",
+    "code-review",
+    "verification",
+    "guard",
+    "finish-gate",
+    "engineering"
+  ]
 }
