@@ -1,6 +1,9 @@
 ---
 name: senior-skill-authoring
 description: Use when creating a new agent skill, or changing an existing skill's trigger, process, boundaries or evals.
+metadata:
+  author: joshsegatt
+  tags: [agent-skills, evals, authoring]
 ---
 
 # Skill Authoring
