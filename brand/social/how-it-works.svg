@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040" role="img" aria-labelledby="t d">
   <title id="t">How SeniorOS works inside one agent session</title>
-  <desc id="d">Four moments in a session. When the session starts, routing rules load and the agent picks the skill for the task. Before every command, the guard asks before destructive or irreversible commands. When the agent says done, the finish gate runs the project's typecheck, lint and tests; a failure sends the agent back to work, at most twice per change, and a change of medium risk or higher gets a risk review. The agent then reports what changed, what was verified with the command and result, what was not, and the residual risk.</desc>
+  <desc id="d">Four moments in a session. When the session starts, routing rules load and the agent picks the skill for the task. Before every command, the guard asks before destructive or irreversible commands, or refuses them where the host cannot ask. When the agent says done, the finish gate runs the project's typecheck, lint, tests and build; a failure sends the agent back to work, at most twice per change, and once per session a change of medium risk or higher gets a risk review. The agent then reports what changed, what was verified with the command and result, what was not, and the residual risk.</desc>
   <style>
     .ui { font-family: Inter, "Segoe UI", Arial, sans-serif; }
     .mono { font-family: "JetBrains Mono", Consolas, Menlo, monospace; }
@@ -34,7 +34,7 @@
   <rect x="160" y="442" width="968" height="132" rx="14" fill="#263853" fill-opacity="0.22" stroke="#263853"/>
   <text class="mono" x="192" y="484" fill="#2F80FF" font-size="20">PreToolUse</text>
   <text class="ui" x="192" y="520" fill="#F8FAFC" font-size="26" font-weight="600">A guard before anything you cannot undo</text>
-  <text class="ui" x="192" y="554" fill="#94A3B8" font-size="21">Force pushes, history rewrites, recursive deletes, dropped tables: it stops for your OK.</text>
+  <text class="ui" x="192" y="554" fill="#94A3B8" font-size="21">Force pushes, history rewrites, recursive deletes, dropped tables: it asks, or refuses.</text>
 
   <!-- 3. Before done -->
   <circle cx="120" cy="634" r="11" fill="#07101E" stroke="#2F80FF" stroke-width="3"/>
@@ -42,8 +42,8 @@
   <rect x="160" y="646" width="968" height="166" rx="14" fill="#263853" fill-opacity="0.22" stroke="#263853"/>
   <text class="mono" x="192" y="688" fill="#2F80FF" font-size="20">Stop</text>
   <text class="ui" x="192" y="724" fill="#F8FAFC" font-size="26" font-weight="600">A finish gate that runs your checks</text>
-  <text class="ui" x="192" y="758" fill="#94A3B8" font-size="21">Typecheck, lint and tests. A failure sends the agent back, twice at most per change.</text>
-  <text class="ui" x="192" y="790" fill="#94A3B8" font-size="21">Medium risk or higher: the two likeliest ways it is still wrong, and the evidence.</text>
+  <text class="ui" x="192" y="758" fill="#94A3B8" font-size="21">Typecheck, lint, tests and build. A failure sends it back, twice at most per change.</text>
+  <text class="ui" x="192" y="790" fill="#94A3B8" font-size="21">Once per session, a medium-risk change also names how it could still be wrong.</text>
 
   <!-- The way back: checks fail -->
   <path d="M1128 744 H1158 V508 H1136" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
@@ -54,5 +54,5 @@
   <text class="ui" x="160" y="876" fill="#94A3B8" font-size="20">You get the report</text>
   <text class="mono" x="160" y="922" fill="#F8FAFC" font-size="21">PROOF BASELINE: <tspan fill="#22C55E" font-weight="600">PASS</tspan><tspan fill="#94A3B8">   ·   what changed · what ran · what did not · residual risk</tspan></text>
 
-  <text class="ui" x="72" y="996" fill="#94A3B8" font-size="18">Claude Code · Codex · Cursor · OpenCode · Antigravity · Grok CLI. The hooks never edit your code.</text>
+  <text class="ui" x="72" y="996" fill="#94A3B8" font-size="18">Hooks differ by host; see docs/hosts.md. The hooks never edit your code.</text>
 </svg>

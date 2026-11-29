@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="680" viewBox="0 0 1600 680" role="img" aria-labelledby="t d">
   <title id="t">SeniorOS: coding agents that fix the cause and prove their work</title>
-  <desc id="d">Six bug reports whose cause is in another module, two trials each, graded by hidden tests. Claude Fable 5.2 alone passed 1 of 12 runs; with SeniorOS 12 of 12. GPT-6.1 Sol in Codex CLI alone passed 0 of 12; with SeniorOS 12 of 12. Each square is one run.</desc>
+  <desc id="d">Six bug reports whose cause is in another module, two trials each, graded by hidden tests; the tasks were used to tune SeniorOS 0.11 on Claude Sonnet, not on these models. Claude Fable 5.2 alone passed 1 of 12 runs; with SeniorOS 12 of 12. GPT-6.1 Sol in Codex CLI alone passed 0 of 12; with SeniorOS 12 of 12. Each square is one run.</desc>
   <style>
     .ui { font-family: Inter, "Segoe UI", Arial, sans-serif; }
     .mono { font-family: "JetBrains Mono", Consolas, Menlo, monospace; }
@@ -28,8 +28,8 @@
 
   <rect x="80" y="514" width="330" height="60" rx="12" fill="none" stroke="#2F80FF" stroke-width="1.5"/>
   <text class="mono" x="106" y="552" fill="#F8FAFC" font-size="24"><tspan fill="#94A3B8">$ </tspan>npx senioros setup</text>
-  <text class="ui" x="438" y="538" fill="#94A3B8" font-size="21">Claude Code · Codex · Cursor · OpenCode</text>
-  <text class="ui" x="438" y="568" fill="#94A3B8" font-size="21">Antigravity · Grok CLI · Apache-2.0</text>
+  <text class="ui" x="438" y="538" fill="#94A3B8" font-size="21">Finds your agents, shows the install step</text>
+  <text class="ui" x="438" y="568" fill="#94A3B8" font-size="21">Claude Code · Codex · Cursor · OpenCode</text>
 
   <!-- Right: the newest models, every run shown -->
   <rect x="872" y="72" width="648" height="536" rx="16" fill="#263853" fill-opacity="0.22" stroke="#263853"/>
@@ -71,5 +71,5 @@
   </g>
   <text class="mono" x="1480" y="510" fill="#22C55E" font-size="19" font-weight="600" text-anchor="end">12/12</text>
 
-  <text class="ui" x="912" y="572" fill="#94A3B8" font-size="17">Each square is one run. Alone, both fixed only the function the report named.</text>
+  <text class="ui" x="912" y="572" fill="#94A3B8" font-size="17">One square per run. Tasks that shaped 0.11 on Sonnet; none tuned on these models.</text>
 </svg>

@@ -1,0 +1,127 @@
+{
+  "tool": "NVIDIA SkillEvaluator",
+  "version": "1.2.1",
+  "ranAt": "2026-11-29",
+  "commands": [
+    "skillevaluator quality-check skills/<skill>",
+    "skillevaluator tier1 skills/<skill> --no-llm",
+    "skillevaluator harness-check skills/<skill>"
+  ],
+  "note": "Run by the SeniorOS maintainer with the open-source tool; not an NVIDIA review. Tier 1 reports incomplete when the Gitleaks scanner is not installed.",
+  "skills": [
+    {
+      "skill": "senior-code-review",
+      "qualityScore": 92,
+      "grade": "A",
+      "tier1": {
+        "status": "incomplete",
+        "incompleteScans": [
+          "gitleaks"
+        ],
+        "findingsBySeverity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 2,
+          "low": 6,
+          "info": 3
+        }
+      },
+      "harness": "loads in 6 of 6 agents (claude-code, codex, copilot-cli, hermes, openclaw, opencode)"
+    },
+    {
+      "skill": "senior-debugging",
+      "qualityScore": 92,
+      "grade": "A",
+      "tier1": {
+        "status": "incomplete",
+        "incompleteScans": [
+          "gitleaks"
+        ],
+        "findingsBySeverity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 3,
+          "low": 6,
+          "info": 3
+        }
+      },
+      "harness": "loads in 6 of 6 agents (claude-code, codex, copilot-cli, hermes, openclaw, opencode)"
+    },
+    {
+      "skill": "senior-engineering",
+      "qualityScore": 92,
+      "grade": "A",
+      "tier1": {
+        "status": "incomplete",
+        "incompleteScans": [
+          "gitleaks"
+        ],
+        "findingsBySeverity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 2,
+          "low": 6,
+          "info": 3
+        }
+      },
+      "harness": "loads in 6 of 6 agents (claude-code, codex, copilot-cli, hermes, openclaw, opencode)"
+    },
+    {
+      "skill": "senior-finish",
+      "qualityScore": 92,
+      "grade": "A",
+      "tier1": {
+        "status": "incomplete",
+        "incompleteScans": [
+          "gitleaks"
+        ],
+        "findingsBySeverity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 2,
+          "low": 7,
+          "info": 4
+        }
+      },
+      "harness": "loads in 6 of 6 agents (claude-code, codex, copilot-cli, hermes, openclaw, opencode)"
+    },
+    {
+      "skill": "senior-project-intelligence",
+      "qualityScore": 89.5,
+      "grade": "B",
+      "tier1": {
+        "status": "incomplete",
+        "incompleteScans": [
+          "gitleaks"
+        ],
+        "findingsBySeverity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 2,
+          "low": 7,
+          "info": 3
+        }
+      },
+      "harness": "loads in 6 of 6 agents (claude-code, codex, copilot-cli, hermes, openclaw, opencode)"
+    },
+    {
+      "skill": "senior-skill-authoring",
+      "qualityScore": 93.8,
+      "grade": "A",
+      "tier1": {
+        "status": "incomplete",
+        "incompleteScans": [
+          "gitleaks"
+        ],
+        "findingsBySeverity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 2,
+          "low": 5,
+          "info": 3
+        }
+      },
+      "harness": "loads in 6 of 6 agents (claude-code, codex, copilot-cli, hermes, openclaw, opencode)"
+    }
+  ]
+}

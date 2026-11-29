@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="860" viewBox="0 0 1600 860" role="img" aria-labelledby="t d">
   <title id="t">SeniorOS bench results: the same model on the same tasks, alone and with SeniorOS</title>
-  <desc id="d">Claude Fable 5.2, bug caused in another module · 6 tasks × 2: alone 1 of 12, with SeniorOS 12 of 12. GPT-6.1 Sol · Codex CLI, bug caused in another module · 6 tasks × 2: alone 0 of 12, with SeniorOS 12 of 12. Claude Opus, bug caused in another module · 3 held-out tasks × 5: alone 0 of 15, with SeniorOS 15 of 15. Claude Sonnet 5.5, bug caused in another module · 6 tasks: alone 0 of 18, with SeniorOS 29 of 30. Grok 4.7 · Grok CLI, 13 tasks × 2: alone 15 of 26, with SeniorOS 23 of 26. Gemini Pro · Antigravity, 13 tasks × 2: alone 16 of 26, with SeniorOS 21 of 26.</desc>
+  <desc id="d">Claude Fable 5.2, bug caused in another module · 6 tasks × 2: alone 1 of 12, with SeniorOS 12 of 12. GPT-6.1 Sol · Codex CLI, bug caused in another module · 6 tasks × 2: alone 0 of 12, with SeniorOS 12 of 12. Claude Opus, bug caused in another module · 3 held-out tasks × 5: alone 0 of 15, with SeniorOS 15 of 15. Claude Sonnet 5.5, bug caused in another module · 6 tasks · alone 3 trials, SeniorOS 5, separate batches: alone 0 of 18, with SeniorOS 29 of 30. Grok 4.7 · Grok CLI, 13 tasks × 2: alone 15 of 26, with SeniorOS 23 of 26. Gemini Pro · Antigravity, 13 tasks × 2: alone 16 of 26, with SeniorOS 21 of 26.</desc>
   <style>
     .ui { font-family: Inter, "Segoe UI", Arial, sans-serif; }
     .mono { font-family: "JetBrains Mono", Consolas, Menlo, monospace; }
@@ -44,7 +44,7 @@
   <text class="mono" x="1520" y="434" fill="#F8FAFC" font-size="17" font-weight="600" text-anchor="end">15/15<tspan fill="#94A3B8" font-weight="400"> · 100%</tspan></text>
   <line x1="80" y1="474" x2="1520" y2="474" stroke="#263853"/>
   <text class="ui" x="80" y="510" fill="#F8FAFC" font-size="22" font-weight="600">Claude Sonnet 5.5</text>
-  <text class="ui" x="80" y="540" fill="#94A3B8" font-size="17">bug caused in another module · 6 tasks</text>
+  <text class="ui" x="80" y="540" fill="#94A3B8" font-size="17">bug in another module · 6 tasks · separate batches</text>
   <text class="ui" x="580" y="505" fill="#94A3B8" font-size="16" text-anchor="end">alone</text>
   <rect x="600" y="494" width="780" height="14" rx="7" fill="#263853" fill-opacity="0.45"/>
   <text class="mono" x="1520" y="506" fill="#94A3B8" font-size="17" text-anchor="end">0/18<tspan fill="#94A3B8" font-weight="400"> · 0%</tspan></text>
@@ -75,5 +75,5 @@
   <rect x="600" y="722" width="630" height="14" rx="7" fill="#2F80FF"/>
   <text class="mono" x="1520" y="734" fill="#F8FAFC" font-size="17" font-weight="600" text-anchor="end">21/26<tspan fill="#94A3B8" font-weight="400"> · 81%</tspan></text>
 
-  <text class="ui" x="80" y="824" fill="#94A3B8" font-size="16">Runs, tasks, costs and caveats: evals/bench/README.md. The bug tasks were written by agents that never saw SeniorOS.</text>
+  <text class="ui" x="80" y="824" fill="#94A3B8" font-size="16">Opus rows: held-out tasks. Fable, GPT and Sonnet: the six tasks that shaped 0.11 on Sonnet; nothing was tuned on Fable or GPT.</text>
 </svg>
