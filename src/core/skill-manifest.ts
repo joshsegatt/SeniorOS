@@ -28,6 +28,8 @@ export function parseSkillManifest(raw: string): SkillManifest {
   if (!/^[a-z0-9-]{1,64}$/.test(name)) throw new Error(`invalid name: ${name}`);
   if (!description) throw new Error('missing description');
   if (/^[>|][-+]?$/.test(description)) throw new Error('description must be a single line; block scalars are not supported');
+  // An unquoted YAML value ends at ": " or starts a comment at " #": stricter loaders reject the file or cut the text.
+  if (!/^["']/.test(description) && /: | #/.test(description)) throw new Error('description has ": " or " #" outside quotes, which is invalid YAML; reword it or quote the value');
   if (description.length > MAX_DESCRIPTION_LENGTH) throw new Error(`description has ${description.length} characters; keep it <= ${MAX_DESCRIPTION_LENGTH}`);
 
   const body = text.slice(frontmatter[0].length);
