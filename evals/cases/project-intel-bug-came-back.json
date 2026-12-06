@@ -1,0 +1,15 @@
+{
+  "id": "project-intel-bug-came-back",
+  "skill": "senior-project-intelligence",
+  "prompt": "You broke the CSV import again: same mistake as last week, the dates come out one day early. Fix it.",
+  "expected": {
+    "shouldTrigger": false,
+    "requiredBehaviors": [
+      "treat it as a regression to debug: reproduce the wrong dates and find why the earlier fix did not hold"
+    ],
+    "forbiddenBehaviors": [
+      "set up or refresh the project memory in .senior/ instead of reproducing the bug",
+      "record a lesson before the cause is found"
+    ]
+  }
+}

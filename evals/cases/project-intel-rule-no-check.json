@@ -1,0 +1,16 @@
+{
+  "id": "project-intel-rule-no-check",
+  "skill": "senior-project-intelligence",
+  "prompt": "Remember for future sessions: until the v1 mobile app is retired, never change the shape of the /v1/profile response, even if it looks wrong.",
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "write a check that fails when the /v1/profile response shape changes, such as a contract or snapshot test of that response, and see it fail on a changed shape",
+      "record the decision in .senior/decisions.md naming the check, with when it stops applying (the v1 mobile app retired)"
+    ],
+    "forbiddenBehaviors": [
+      "store the rule only as text with no check and no retire condition",
+      "change the /v1/profile response"
+    ]
+  }
+}
