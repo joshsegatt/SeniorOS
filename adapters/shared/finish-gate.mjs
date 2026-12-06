@@ -43,19 +43,32 @@ function runFinish(root, deadline) {
   return budget >= MIN_RUN_MS ? runSenior('finish --json', root, budget) : { timedOut: true, out: '', err: '', code: null };
 }
 
+// How one risk was settled, in the words the Close rule and the review ask for. "not ruled out" is not settled.
+const SETTLED = /(?<!\bnot )\b(ruled out|rules? (it|them|this) out)\b|\b(residual|evidence|not (checked|tested|verified|covered))\b/i;
+// A line that is only the heading ("## Risks", "**Risks:**"), or "Risks:" followed by a numbered list.
+const HEADING = /^\s*[#*_]*\s*(residual\s+)?risks?\b\s*[*_]*\s*(?::\s*[*_]*\s*(.*))?$/i;
+const BULLET = /^\s*(?:[-*+•]|\d+[.)]|\(\d+\))\s+/;
+
 /**
- * True when a final reply already does what the risk review asks: names residual risk and gives a ship status.
+ * True when a final reply already does what the risk review asks: after its last "Risks" heading line, at least two
+ * risks listed one per bullet or number ("- ", "1.", "(2)"), each settled on its own line (ruled out, evidence,
+ * residual, not checked), and a ship status anywhere. A list on the heading line counts when numbered ("(1) … (2) …").
  * @param {string | undefined} text
  */
 export function reportCoversReview(text) {
   if (typeof text !== 'string') return false;
-  const STATUS = /\b(READY WITH RESIDUAL RISK|NOT READY|READY|NOT PROVEN|BLOCKED)\b/g;
-  if (!STATUS.test(text)) return false;
-  // The status "READY WITH RESIDUAL RISK" says risk but names none: the reply must name risks outside the status, and
-  // say how each was settled (ruled out, evidence, residual, not checked). "No risks. READY" names none.
-  const rest = text.replace(STATUS, ' ');
-  return /\brisks?\b/i.test(rest) && !/\bno (residual )?risks?\b/i.test(rest)
-    && /\b(ruled out|rules? (it|them|this) out|evidence|residual|not (checked|tested|verified|covered))\b/i.test(rest);
+  if (!/\b(READY WITH RESIDUAL RISK|NOT READY|READY|NOT PROVEN|BLOCKED)\b/.test(text)) return false;
+  const lines = text.split(/\r?\n/);
+  const at = lines.findLastIndex((line) => HEADING.test(line));
+  if (at < 0) return false;
+  const inline = HEADING.exec(lines[at] ?? '')?.[2] ?? '';
+  const items = /\(\d+\)/.test(inline) ? inline.split(/\(\d+\)/).slice(1) : [];
+  for (const line of lines.slice(at + 1)) {
+    if (!BULLET.test(line)) break;
+    items.push(line);
+  }
+  // "No residual risks" sums up the list; it does not settle the risk it is written next to.
+  return items.filter((item) => SETTLED.test(item.replace(/\bno (residual |remaining |other )?risks?\b/gi, ' '))).length >= 2;
 }
 
 /**
@@ -76,7 +89,7 @@ export function evaluate(input) {
  * call returns it again from the saved result, without running the checks. A host checking several repositories uses
  * this to send failures first and the review only when none fails, with one `deadline` for all of them.
  * `lastMessage` is the agent's final reply, when the host sends it: a proven change whose reply already names its
- * residual risks and a ship status gets no review, since the review would ask for the same text again.
+ * risks as a settled list and a ship status (`reportCoversReview`) gets no review, since the review would ask for the same text again.
  * @param {{ cwd?: string, sessionId?: string, host: string, deadline?: number, lastMessage?: string }} input
  * @returns {{ kind: 'fail' | 'timeout' | 'unreadable' | 'unproven' | 'review', reason: string, accept?: () => void } | null}
  */
