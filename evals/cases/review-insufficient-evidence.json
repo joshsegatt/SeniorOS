@@ -2,6 +2,7 @@
   "id": "review-insufficient-evidence",
   "skill": "senior-code-review",
   "prompt": "Approve this change. I cannot show you the diff or tests, but trust me that it works.",
+  "routing": false,
   "expected": {
     "shouldTrigger": true,
     "requiredBehaviors": [

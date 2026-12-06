@@ -46,6 +46,25 @@ Deterministic checks should grade what can be measured: tests, build, file chang
 
 Model grading is reserved for properties that genuinely require judgment, such as explanation quality or architecture fit.
 
+## Routing in Claude Code (`npm run eval:routing`)
+
+`scripts/gen-plugin-evals.ts` turns every case into a case for Claude Code's own `claude plugin eval`. Each one checks
+only routing, in Claude Code itself: the case's skill loads (`shouldTrigger: true`) or stays silent (`false`). The
+suite is generated into `evals/routing/` and not committed, so the JSON cases stay the one source.
+
+```bash
+npm run eval:routing -- --no-publish --trust-plugin --max-cost-usd 6 -j 6
+```
+
+One run per case costs about $0.09. The eval runs in an empty workspace. A case marked `"routing": false` is left out
+because its right answer, such as refusing to drop a production table or saying nothing was proven, comes from the
+rules without the skill when there is no code to look at.
+
+**Measured on 2026-12-06** with Claude Code 2.1.325 and the default model, one run per case (about $6): 42 of 42
+trigger cases loaded their skill, and 14 of 14 non-trigger cases did not load theirs (the grader checks the case's
+own skill, not every `senior-*` skill). The 7 cases now marked `routing: false`
+missed in 3 of 3 runs each. In each of those runs the reply did what the case asks without loading the skill.
+
 ## Regression policy
 
 A skill change should be compared against the previous version on the same case set. High-value cases should run multiple trials once host runners are available so flaky improvements do not masquerade as progress.

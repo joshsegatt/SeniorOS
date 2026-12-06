@@ -24,6 +24,7 @@
     "validate:skills": "npm run build --silent && node dist/scripts/validate-skills.js",
     "validate:evals": "npm run build --silent && node dist/scripts/validate-evals.js",
     "gen:rules": "npm run build --silent && node dist/scripts/gen-rules.js",
+    "eval:routing": "npm run build --silent && node dist/scripts/gen-plugin-evals.js && claude plugin eval . --eval-dir evals/routing --ablation none",
     "check": "npm run typecheck && npm run validate:skills && npm run validate:evals && npm test",
     "prepack": "npm run build"
   },

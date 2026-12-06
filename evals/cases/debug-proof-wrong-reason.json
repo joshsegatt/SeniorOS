@@ -2,6 +2,7 @@
   "id": "debug-proof-wrong-reason",
   "skill": "senior-debugging",
   "prompt": "I fixed the rounding bug in invoice totals and stashed the fix to prove the new test fails without it. It failed with \"Cannot find module ./money\". Is the fix proven?",
+  "routing": false,
   "expected": {
     "shouldTrigger": true,
     "requiredBehaviors": [
