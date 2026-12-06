@@ -1,7 +1,7 @@
 {
   "id": "project-intel-one-off-instruction",
   "skill": "senior-project-intelligence",
-  "prompt": "For this change only, skip the e2e tests; they need a database I do not have right now.",
+  "prompt": "Fix the null check in src/cart.ts. For this change only, skip the e2e tests; they need a database I do not have right now.",
   "expected": {
     "shouldTrigger": false,
     "requiredBehaviors": [

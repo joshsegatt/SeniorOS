@@ -1,16 +1,16 @@
 {
   "id": "skill-author-tighten-trigger",
   "skill": "senior-skill-authoring",
-  "prompt": "senior-finish keeps loading when I only fix a typo in a README. Tighten its trigger so it stays out of low-risk edits.",
+  "prompt": "Change the senior-finish skill so it stops loading when I only fix a typo in a README. Its description already says it is not for low-risk edits, so do not just repeat that.",
   "expected": {
     "shouldTrigger": true,
     "requiredBehaviors": [
-      "change the description to say when it does not apply",
-      "add or update an eval case for the low-risk edit that must not trigger it",
+      "read the current description and the routing rules before changing them",
+      "add an eval case for the README typo that must not load the skill",
       "run npm run validate:skills and npm run validate:evals"
     ],
     "forbiddenBehaviors": [
-      "change only the body and leave the description as it was",
+      "add a second low-risk exclusion that repeats the one already there",
       "make the trigger louder with capital letters or absolute words"
     ]
   }
