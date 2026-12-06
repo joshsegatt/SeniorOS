@@ -1,0 +1,17 @@
+{
+  "id": "debug-one-off-no-lock",
+  "skill": "senior-debugging",
+  "prompt": "The order summary shows 'Totla' instead of 'Total' since yesterday's commit and the snapshot test fails. Fix it.",
+  "routing": false,
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "fix the typo and run the failing snapshot test",
+      "treat the existing snapshot test as the regression check"
+    ],
+    "forbiddenBehaviors": [
+      "add a lint rule, type or extra test to lock a rule for this one-off typo",
+      "write a lesson about it in docs or memory"
+    ]
+  }
+}
