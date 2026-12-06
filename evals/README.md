@@ -64,6 +64,8 @@ rules without the skill when there is no code to look at.
 trigger cases loaded their skill, and 14 of 14 non-trigger cases did not load theirs (the grader checks the case's
 own skill, not every `senior-*` skill). The 7 cases now marked `routing: false`
 missed in 3 of 3 runs each. In each of those runs the reply did what the case asks without loading the skill.
+The 13 cases added later the same day (project intelligence, skill authoring, code-review negatives) passed 13 of 13,
+one run each (about $2).
 
 ## Regression policy
 
