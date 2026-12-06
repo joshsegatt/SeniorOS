@@ -305,3 +305,25 @@ test('a passing typecheck does not make a run with no tests proven (review findi
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('Codex: a final reply that already names the risks and a ship status is not sent back for the review', () => {
+  const dir = repoWith('src/auth/policy.js');
+  const stop = (session: string, last_assistant_message?: string) => {
+    const hook = pathToFileURL(path.join(root, 'adapters', 'codex', 'hooks', 'stop-gate.mjs')).href;
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import(${JSON.stringify(hook)}).then((m) => m.main())`], {
+      input: JSON.stringify({ cwd: dir, session_id: session, stop_hook_active: false, last_assistant_message }), encoding: 'utf8', env, timeout: 240_000,
+    });
+    assert.equal(r.status, 0, r.stderr);
+    return JSON.parse(r.stdout || '{}') as { decision?: string; reason?: string };
+  };
+  try {
+    const covered = 'Risks: a caller outside src/auth may pass a null user (ruled out: both callers check it); the owner role may be missing in old tokens (ruled out by the token test). READY';
+    assert.equal(stop(`cov${process.pid}`, covered).decision, undefined);
+    const bare = stop(`bare${process.pid}`, 'Done, tests pass.');
+    assert.equal(bare.decision, 'block', 'a reply without risks still gets the review');
+    assert.match(bare.reason ?? '', /medium risk or higher/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    for (const s of [`cov${process.pid}`, `bare${process.pid}`]) rmSync(path.join(os.tmpdir(), 'senioros-codex', `${s}.json`), { force: true });
+  }
+});

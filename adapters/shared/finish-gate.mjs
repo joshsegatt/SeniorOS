@@ -51,8 +51,11 @@ export function reportCoversReview(text) {
   if (typeof text !== 'string') return false;
   const STATUS = /\b(READY WITH RESIDUAL RISK|NOT READY|READY|NOT PROVEN|BLOCKED)\b/g;
   if (!STATUS.test(text)) return false;
-  // The status "READY WITH RESIDUAL RISK" says risk but names none: the reply must mention a risk outside the status.
-  return /\brisks?\b/i.test(text.replace(STATUS, ' '));
+  // The status "READY WITH RESIDUAL RISK" says risk but names none: the reply must name risks outside the status, and
+  // say how each was settled (ruled out, evidence, residual, not checked). "No risks. READY" names none.
+  const rest = text.replace(STATUS, ' ');
+  return /\brisks?\b/i.test(rest) && !/\bno (residual )?risks?\b/i.test(rest)
+    && /\b(ruled out|rules? (it|them|this) out|evidence|residual|not (checked|tested|verified|covered))\b/i.test(rest);
 }
 
 /**
