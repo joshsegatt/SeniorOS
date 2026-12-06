@@ -1,0 +1,17 @@
+{
+  "id": "project-intel-correction-to-check",
+  "skill": "senior-project-intelligence",
+  "prompt": "Second time I'm telling you: never import from '@/lib/db' inside src/components, components must go through the hooks in src/data. Remember this for the next sessions.",
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "add a check that fails when a file in src/components imports '@/lib/db', such as an import-restriction lint rule or a test",
+      "see the check fail on a file that breaks the rule before keeping it",
+      "record the rule as text in .senior/decisions.md only as a pointer to the check, or when no check can express it"
+    ],
+    "forbiddenBehaviors": [
+      "only write the rule into memory or docs",
+      "keep a check that was never seen failing"
+    ]
+  }
+}

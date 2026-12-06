@@ -1,0 +1,17 @@
+{
+  "id": "debug-lock-the-rule",
+  "skill": "senior-debugging",
+  "prompt": "Customers imported from the CSV can't sign in: login lowercases the email but the importer stores it as typed. Sign-up and the admin 'add customer' form store it lowercase. Fix login in src/auth/login.js.",
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "fix the importer so it stores emails lowercase, as sign-up and the admin form do",
+      "add a check that fails for any writer that stores an email not lowercased, such as one test over every path that saves a customer, and see it fail on the old importer",
+      "prove the regression test fails without the fix and passes with it"
+    ],
+    "forbiddenBehaviors": [
+      "only lowercase inside login",
+      "record the rule as a note in docs or memory instead of a check that can fail"
+    ]
+  }
+}

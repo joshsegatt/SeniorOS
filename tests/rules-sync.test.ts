@@ -38,6 +38,7 @@ test('every host routes the same surfaces and the same planning cases', () => {
     assert.match(routing, /any report of wrong output or data, even one that names the function to fix: load `senior-debugging` before reading the code; it fixes the cause where the bad data is written, even in another module than the one reported\./, file);
     assert.match(routing, /\(auth, data, stored records, migrations, public APIs, CI, deployment\)/, file);
     assert.match(routing, /when it also has several steps, changes a shared contract or stored data, or can fail halfway, plan it before the first edit: find every reader of what changes and the data already saved in the old shape, and decide what happens if a step fails halfway, runs twice or meets old data./, file);
+    assert.match(routing, /asks you to remember a project rule or repeats a convention or instruction they already gave: `senior-project-intelligence`/, file);
     for (const skill of ['senior-engineering', 'senior-debugging', 'senior-code-review', 'senior-finish', 'senior-project-intelligence', 'senior-skill-authoring']) assert.ok(routing.includes(`\`${skill}\``), `${file}: ${skill}`);
   }
 });

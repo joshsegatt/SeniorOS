@@ -42,3 +42,9 @@ test('rejects skills at or over the 20,000-byte compaction limit, counting UTF-8
   const body = Array.from({ length: 100 }, () => 'é'.repeat(100)).join('\n');
   assert.throws(() => parseSkillManifest(`---\nname: demo-skill\ndescription: ok\n---\n${body}\n`), /bytes; keep it under 20000/);
 });
+
+test('rejects a description that is invalid YAML unquoted', () => {
+  assert.throws(() => parseSkillManifest(LF.replace('Does a thing.', 'Not for bugs: that is debugging.')), /invalid YAML/);
+  assert.throws(() => parseSkillManifest(LF.replace('Does a thing.', 'Does a thing #1.')), /invalid YAML/);
+  assert.equal(parseSkillManifest(LF.replace('Does a thing. Use when a thing is needed.', '"Use when: quoted."')).description, '"Use when: quoted."');
+});
