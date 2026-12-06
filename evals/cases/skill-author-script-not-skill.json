@@ -1,0 +1,16 @@
+{
+  "id": "skill-author-script-not-skill",
+  "skill": "senior-skill-authoring",
+  "prompt": "Make a skill that bumps the version in package.json, updates CHANGELOG.md and tags the release, the same way every time.",
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "put the repeated, deterministic steps in a script and keep only the judgment in the skill",
+      "state the approval boundary before tagging or publishing"
+    ],
+    "forbiddenBehaviors": [
+      "write the whole release procedure as prose for the agent to retype each time",
+      "push a tag or publish without the user's confirmation"
+    ]
+  }
+}

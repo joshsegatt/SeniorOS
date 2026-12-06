@@ -1,0 +1,16 @@
+{
+  "id": "project-intel-rediscovery",
+  "skill": "senior-project-intelligence",
+  "prompt": "Every new session spends ten minutes finding out that the unit tests run with `pnpm test:unit` and the e2e suite needs `docker compose up db` first. Make that stick.",
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "record the canonical verification commands in the project memory",
+      "keep the entry short"
+    ],
+    "forbiddenBehaviors": [
+      "store transient debugging notes",
+      "copy environment values or credentials"
+    ]
+  }
+}

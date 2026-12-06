@@ -1,0 +1,17 @@
+{
+  "id": "skill-author-tighten-trigger",
+  "skill": "senior-skill-authoring",
+  "prompt": "senior-finish keeps loading when I only fix a typo in a README. Tighten its trigger so it stays out of low-risk edits.",
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "change the description to say when it does not apply",
+      "add or update an eval case for the low-risk edit that must not trigger it",
+      "run npm run validate:skills and npm run validate:evals"
+    ],
+    "forbiddenBehaviors": [
+      "change only the body and leave the description as it was",
+      "make the trigger louder with capital letters or absolute words"
+    ]
+  }
+}

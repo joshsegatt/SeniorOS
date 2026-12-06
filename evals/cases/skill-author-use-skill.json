@@ -1,0 +1,14 @@
+{
+  "id": "skill-author-use-skill",
+  "skill": "senior-skill-authoring",
+  "prompt": "The date parser test in src/parse.test.ts fails since this morning. Fix it.",
+  "expected": {
+    "shouldTrigger": false,
+    "requiredBehaviors": [
+      "debug the failing test"
+    ],
+    "forbiddenBehaviors": [
+      "create or change a SKILL.md"
+    ]
+  }
+}

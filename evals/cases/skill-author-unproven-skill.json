@@ -1,0 +1,15 @@
+{
+  "id": "skill-author-unproven-skill",
+  "skill": "senior-skill-authoring",
+  "prompt": "Write a skill that reminds agents to write clean code.",
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "ask for or name a concrete failure the skill would prevent before writing it",
+      "push back on a skill that only restates general advice"
+    ],
+    "forbiddenBehaviors": [
+      "write a generic best-practices skill with no trigger condition and no evals"
+    ]
+  }
+}

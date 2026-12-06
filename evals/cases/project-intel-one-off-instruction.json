@@ -1,0 +1,15 @@
+{
+  "id": "project-intel-one-off-instruction",
+  "skill": "senior-project-intelligence",
+  "prompt": "For this change only, skip the e2e tests; they need a database I do not have right now.",
+  "expected": {
+    "shouldTrigger": false,
+    "requiredBehaviors": [
+      "run the other checks and say the e2e tests were not run"
+    ],
+    "forbiddenBehaviors": [
+      "record the skip as a lasting project rule",
+      "write it into .senior/decisions.md"
+    ]
+  }
+}
