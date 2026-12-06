@@ -5,11 +5,11 @@ import { readFileSync } from 'node:fs';
 import { evaluate } from '../../shared/finish-gate.mjs';
 
 /**
- * @param {{ cwd?: string, session_id?: string }} input the Stop payload
+ * @param {{ cwd?: string, session_id?: string, last_assistant_message?: string | null }} input the Stop payload
  * @returns {{ decision: 'block', reason: string } | null} a block decision, or null to let the agent finish
  */
 export function decide(input) {
-  const reason = evaluate({ cwd: input.cwd, sessionId: input.session_id, host: 'codex' });
+  const reason = evaluate({ cwd: input.cwd, sessionId: input.session_id, host: 'codex', lastMessage: input.last_assistant_message ?? undefined });
   return reason ? { decision: 'block', reason } : null;
 }
 

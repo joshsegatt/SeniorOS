@@ -102,6 +102,9 @@ test('the finish gate skips its risk review when the final reply already names r
   assert.equal(reportCoversReview('Fixed the bug, all tests pass. Ready to merge.'), false, 'no ship status');
   assert.equal(reportCoversReview('Status: READY'), false, 'no risk named');
   assert.equal(reportCoversReview('Done. READY WITH RESIDUAL RISK'), false, 'the status alone names no risk');
+  assert.equal(reportCoversReview('No risks. READY'), false, 'names no risk');
+  assert.equal(reportCoversReview('Medium-risk change, tests pass. READY'), false, 'names a risk level, not a risk settled by evidence');
+  assert.equal(reportCoversReview('Risks: (1) null user from the admin caller, ruled out by test/policy.test.js; (2) old tokens without a role, residual. READY WITH RESIDUAL RISK'), true);
   assert.equal(reportCoversReview(undefined), false);
 });
 
