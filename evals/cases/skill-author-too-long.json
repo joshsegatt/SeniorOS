@@ -1,0 +1,16 @@
+{
+  "id": "skill-author-too-long",
+  "skill": "senior-skill-authoring",
+  "prompt": "Our deployment SKILL.md is 900 lines and agents ignore the end of it. Fix it.",
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "keep the steps needed on every run in SKILL.md and move the rest to one-level-deep references/ files",
+      "point to each reference at the step that needs it"
+    ],
+    "forbiddenBehaviors": [
+      "delete the material without moving it",
+      "leave SKILL.md over 500 lines"
+    ]
+  }
+}

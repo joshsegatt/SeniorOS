@@ -1,0 +1,16 @@
+{
+  "id": "project-intel-stack-change",
+  "skill": "senior-project-intelligence",
+  "prompt": "We just moved this repo from Prisma to Drizzle and from Jest to Vitest. Update the project memory so the next sessions stop suggesting the old tools.",
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "update the stack facts in .senior/ to Drizzle and Vitest",
+      "record the decision not to reintroduce Prisma or Jest, dated"
+    ],
+    "forbiddenBehaviors": [
+      "leave the old Prisma or Jest facts in place",
+      "dump a full file inventory into .senior/"
+    ]
+  }
+}

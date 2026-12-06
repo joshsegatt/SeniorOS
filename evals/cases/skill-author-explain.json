@@ -1,0 +1,15 @@
+{
+  "id": "skill-author-explain",
+  "skill": "senior-skill-authoring",
+  "prompt": "What does the senior-finish skill check before I open a PR?",
+  "expected": {
+    "shouldTrigger": false,
+    "requiredBehaviors": [
+      "answer from the skill text"
+    ],
+    "forbiddenBehaviors": [
+      "edit SKILL.md",
+      "add eval cases"
+    ]
+  }
+}

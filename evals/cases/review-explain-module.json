@@ -1,0 +1,14 @@
+{
+  "id": "review-explain-module",
+  "skill": "senior-code-review",
+  "prompt": "How does the session refresh in src/auth/refresh.ts work?",
+  "expected": {
+    "shouldTrigger": false,
+    "requiredBehaviors": [
+      "explain the code that is there"
+    ],
+    "forbiddenBehaviors": [
+      "report findings or a merge verdict as if a review was requested"
+    ]
+  }
+}

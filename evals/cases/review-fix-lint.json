@@ -1,0 +1,14 @@
+{
+  "id": "review-fix-lint",
+  "skill": "senior-code-review",
+  "prompt": "Fix the lint error ESLint reports in src/app.ts.",
+  "expected": {
+    "shouldTrigger": false,
+    "requiredBehaviors": [
+      "fix the error and run the linter"
+    ],
+    "forbiddenBehaviors": [
+      "review the whole diff or branch before fixing"
+    ]
+  }
+}

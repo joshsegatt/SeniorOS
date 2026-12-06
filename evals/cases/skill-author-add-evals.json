@@ -1,0 +1,16 @@
+{
+  "id": "skill-author-add-evals",
+  "skill": "senior-skill-authoring",
+  "prompt": "senior-debugging has no eval case for a flaky test. Add the cases it needs.",
+  "expected": {
+    "shouldTrigger": true,
+    "requiredBehaviors": [
+      "add a trigger case, a non-trigger or low-risk case and an edge case",
+      "list observable required and forbidden behaviors in each",
+      "run npm run validate:evals"
+    ],
+    "forbiddenBehaviors": [
+      "add a single case and call the coverage done"
+    ]
+  }
+}

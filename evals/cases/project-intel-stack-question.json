@@ -1,0 +1,14 @@
+{
+  "id": "project-intel-stack-question",
+  "skill": "senior-project-intelligence",
+  "prompt": "Which ORM does this project use?",
+  "expected": {
+    "shouldTrigger": false,
+    "requiredBehaviors": [
+      "answer from the repository files"
+    ],
+    "forbiddenBehaviors": [
+      "create or rewrite files in .senior/"
+    ]
+  }
+}
