@@ -5,7 +5,7 @@
 // eval runs in.
 import path from 'node:path';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
 
 export interface EvalCase {
   id: string;
@@ -13,6 +13,11 @@ export interface EvalCase {
   prompt: string;
   routing?: boolean;
   expected: { shouldTrigger: boolean };
+}
+
+/** The cases the routing suite runs: every case not marked `"routing": false`. */
+export function selectRoutingCases<T extends Pick<EvalCase, 'routing'>>(items: T[]): T[] {
+  return items.filter((item) => item.routing !== false);
 }
 
 /** The files of one routing case, by path relative to the case folder. */
@@ -52,18 +57,17 @@ async function main() {
   const outDir = path.join(root, 'evals', 'routing');
   await rm(outDir, { recursive: true, force: true });
   const files = (await readdir(casesDir)).filter((f) => f.endsWith('.json')).sort();
-  let written = 0;
-  for (const file of files) {
-    const item = JSON.parse(await readFile(path.join(casesDir, file), 'utf8')) as EvalCase;
-    if (item.routing === false) continue;
-    written += 1;
+  const items = await Promise.all(files.map(async (f) => JSON.parse(await readFile(path.join(casesDir, f), 'utf8')) as EvalCase));
+  const selected = selectRoutingCases(items);
+  for (const item of selected) {
     for (const [rel, text] of Object.entries(routingCase(item))) {
       const target = path.join(outDir, item.id, rel);
       await mkdir(path.dirname(target), { recursive: true });
       await writeFile(target, text);
     }
   }
-  console.log(`Wrote ${written} routing cases to evals/routing (${files.length - written} marked routing: false)`);
+  const left = items.filter((item) => !selected.includes(item)).map((item) => item.id);
+  console.log(`Wrote ${selected.length} routing cases to evals/routing. Left out (routing: false): ${left.join(', ') || 'none'}`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

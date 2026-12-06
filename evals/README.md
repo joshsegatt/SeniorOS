@@ -61,7 +61,8 @@ because its right answer, such as refusing to drop a production table or saying 
 rules without the skill when there is no code to look at.
 
 **Measured on 2026-12-06** with Claude Code 2.1.325 and the default model, one run per case (about $6): 42 of 42
-trigger cases loaded their skill, and 14 of 14 non-trigger cases loaded none. The 7 cases now marked `routing: false`
+trigger cases loaded their skill, and 14 of 14 non-trigger cases did not load theirs (the grader checks the case's
+own skill, not every `senior-*` skill). The 7 cases now marked `routing: false`
 missed in 3 of 3 runs each. In each of those runs the reply did what the case asks without loading the skill.
 
 ## Regression policy

@@ -16,12 +16,17 @@ interface EvalCase {
 const dir = path.join(process.cwd(), 'evals', 'cases');
 const files = (await readdir(dir)).filter((name) => name.endsWith('.json'));
 const perSkill = new Map<string, number>();
+const ids = new Set<string>();
 let failures = 0;
 
 for (const file of files) {
   try {
     const item = JSON.parse(await readFile(path.join(dir, file), 'utf8')) as EvalCase;
     if (!item.id || !item.skill || !item.prompt) throw new Error('missing id, skill, or prompt');
+    // The id names the case's folder in the generated routing suite: keep it unique and path-safe.
+    if (!/^[a-z0-9-]+$/.test(item.id)) throw new Error(`id "${item.id}" must be lowercase letters, digits and dashes`);
+    if (ids.has(item.id)) throw new Error(`duplicate id "${item.id}"`);
+    ids.add(item.id);
     if (item.routing !== undefined && typeof item.routing !== 'boolean') throw new Error('routing must be boolean when set');
     if (typeof item.expected?.shouldTrigger !== 'boolean') throw new Error('expected.shouldTrigger must be boolean');
     if (!Array.isArray(item.expected.requiredBehaviors) || !Array.isArray(item.expected.forbiddenBehaviors)) throw new Error('behavior arrays missing');

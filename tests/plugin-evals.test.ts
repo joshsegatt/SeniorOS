@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { routingCase } from '../scripts/gen-plugin-evals.js';
+import { routingCase, selectRoutingCases } from '../scripts/gen-plugin-evals.js';
 
 const base = { id: 'x', skill: 'senior-debugging', prompt: 'The export crashes on empty carts.' };
 
@@ -21,4 +21,9 @@ test('a non-trigger case requires the skill to stay silent, scored in every arm'
   const grader = routingCase({ ...base, expected: { shouldTrigger: false } })['graders/routes.md'] ?? '';
   assert.match(grader, /^max: 0$/m);
   assert.match(grader, /^arm: both$/m);
+});
+
+test('only cases marked routing: false are left out of the suite', () => {
+  const kept = selectRoutingCases([{ routing: false, id: 'a' }, { routing: true, id: 'b' }, { id: 'c' }]).map((c) => c.id);
+  assert.deepEqual(kept, ['b', 'c']);
 });
