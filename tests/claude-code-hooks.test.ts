@@ -97,8 +97,20 @@ test('the finish gate skips its risk review when the final reply already names r
   const { reportCoversReview } = (await import(pathToFileURL(path.join(process.cwd(), 'adapters', 'shared', 'finish-gate.mjs')).href)) as {
     reportCoversReview: (text?: string) => boolean;
   };
-  assert.equal(reportCoversReview('Residual risks: a caller outside src/ was not checked. Status: READY WITH RESIDUAL RISK.'), true);
-  assert.equal(reportCoversReview('Two risks, both ruled out by the import test. READY'), true);
+  assert.equal(reportCoversReview('Residual risks:\n- a caller outside src/ was not checked\n- Safari not tested\nStatus: READY WITH RESIDUAL RISK.'), true);
+  assert.equal(reportCoversReview('Risks:\n1. null user, ruled out by test/a.test.js\n2. old rows, ruled out by the migration test\nNo residual risks. READY'), true, 'a closing summary after settled risks');
+  assert.equal(reportCoversReview('Two risks, both ruled out by the import test. READY'), false, 'risks not listed one by one');
+  assert.equal(reportCoversReview('Medium-risk change. Evidence: npm test passed. READY'), false, 'no named failure mode');
+  assert.equal(reportCoversReview('Risks: (1) null user, ruled out by test/a.test.js; (2) old tokens without a role. READY'), false, 'the second risk is not settled');
+  assert.equal(reportCoversReview('Risks: (1) null user, ruled out by test/a.test.js; (2) old tokens. No residual risks. READY'), false, 'the summary does not settle the second risk');
+  // Review findings: a heading mid-sentence, text outside the list, one risk split in two, "not ruled out".
+  assert.equal(reportCoversReview('Medium-risk change: null user ruled out by test; old tokens residual. READY'), false);
+  assert.equal(reportCoversReview('Residual risk: Safari not tested.\nRisks:\n- null user, ruled out by test\n- old tokens\nREADY WITH RESIDUAL RISK'), false);
+  assert.equal(reportCoversReview('Risks:\n- null user, ruled out by test\n- old tokens\nNot verified: Safari not tested.\nREADY'), false);
+  assert.equal(reportCoversReview('Risks: null user, ruled out by a; also ruled out by b. READY'), false);
+  assert.equal(reportCoversReview('Risks:\n- null user, not ruled out\n- old tokens, not ruled out\nREADY'), false);
+  assert.equal(reportCoversReview('Risk level: medium\n- a ruled out\n- b residual\nREADY'), false);
+  assert.equal(reportCoversReview('## Risks\n- null user: evidence test/a.test.js\n+ old tokens: evidence migration test\nREADY'), true);
   assert.equal(reportCoversReview('Fixed the bug, all tests pass. Ready to merge.'), false, 'no ship status');
   assert.equal(reportCoversReview('Status: READY'), false, 'no risk named');
   assert.equal(reportCoversReview('Done. READY WITH RESIDUAL RISK'), false, 'the status alone names no risk');

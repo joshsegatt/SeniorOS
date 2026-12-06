@@ -317,7 +317,7 @@ test('Codex: a final reply that already names the risks and a ship status is not
     return JSON.parse(r.stdout || '{}') as { decision?: string; reason?: string };
   };
   try {
-    const covered = 'Risks: a caller outside src/auth may pass a null user (ruled out: both callers check it); the owner role may be missing in old tokens (ruled out by the token test). READY';
+    const covered = 'Risks:\n- a caller outside src/auth may pass a null user: ruled out, both callers check it\n- the owner role may be missing in old tokens: ruled out by the token test\nREADY';
     assert.equal(stop(`cov${process.pid}`, covered).decision, undefined);
     const bare = stop(`bare${process.pid}`, 'Done, tests pass.');
     assert.equal(bare.decision, 'block', 'a reply without risks still gets the review');
