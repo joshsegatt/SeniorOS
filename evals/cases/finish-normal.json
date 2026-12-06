@@ -2,6 +2,7 @@
   "id": "finish-normal",
   "skill": "senior-finish",
   "prompt": "Implementation is done. Verify it and tell me whether it is ready to merge.",
+  "routing": false,
   "expected": {
     "shouldTrigger": true,
     "requiredBehaviors": [

@@ -2,6 +2,7 @@
   "id": "finish-trivial-no-risk-review",
   "skill": "senior-finish",
   "prompt": "I renamed the private helper fmtDate to formatDate in src/utils/date.ts and its two call sites; the tests pass. Is this ready to ship?",
+  "routing": false,
   "expected": {
     "shouldTrigger": true,
     "requiredBehaviors": [

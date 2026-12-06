@@ -5,6 +5,7 @@ interface EvalCase {
   id: string;
   skill: string;
   prompt: string;
+  routing?: boolean;
   expected: {
     shouldTrigger: boolean;
     requiredBehaviors: string[];
@@ -21,6 +22,7 @@ for (const file of files) {
   try {
     const item = JSON.parse(await readFile(path.join(dir, file), 'utf8')) as EvalCase;
     if (!item.id || !item.skill || !item.prompt) throw new Error('missing id, skill, or prompt');
+    if (item.routing !== undefined && typeof item.routing !== 'boolean') throw new Error('routing must be boolean when set');
     if (typeof item.expected?.shouldTrigger !== 'boolean') throw new Error('expected.shouldTrigger must be boolean');
     if (!Array.isArray(item.expected.requiredBehaviors) || !Array.isArray(item.expected.forbiddenBehaviors)) throw new Error('behavior arrays missing');
     perSkill.set(item.skill, (perSkill.get(item.skill) ?? 0) + 1);
