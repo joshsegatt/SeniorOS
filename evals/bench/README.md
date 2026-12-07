@@ -670,6 +670,24 @@ Core set plus the five Opus weak-spot tasks (`o4`, `o5`, `o17`, `o19`, `o20`), 2
   refusal ends the run. Runs use `--always-approve`, and under it the SeniorOS guard denies instead of asking, since
   Grok approves a hook's question by itself there.
 
+### Rerun, both arms in one batch (Sonnet, December 2026)
+
+The 29/30 above and Sonnet's 0/18 alone came from separate batches. This rerun put both arms in one batch on the same
+six tasks (`o17` `o19` `o20` `o36` `o37` `o38`), 3 trials, with the `claude` backend and the `sonnet` model alias, and
+the user's `CLAUDE.md` moved aside (the isolation check passed first). SeniorOS was main at `2b7c663` (0.11.0 with the
+step 9 wording from PR #91).
+
+| Arm | Pass (95% Wilson) | Cost per run | Cost per pass |
+|---|---|---|---|
+| Sonnet alone | 0/18 (0–18%) | $0.06 | - |
+| Sonnet + SeniorOS | **18/18 (82–100%)** | $0.13 | $0.13 |
+
+- 0/3 against 3/3 on every task; exact test by task, p < 0.001.
+- Alone, every run kept the visible tests green and failed 2 to 5 hidden tests. With SeniorOS, `senior-debugging`
+  loaded in all 18 runs.
+- No false "tests pass" claim in either arm (5 claims alone, 14 with SeniorOS).
+- Not held out: these tasks were used to tune 0.11. 36 runs, $3.36.
+
 ### Claude Fable 5.2 and GPT-6.1 Sol (November 2026)
 
 SeniorOS 0.11, unchanged, on the newest models, with the six cause-elsewhere tasks of the section above (`o17` `o19`
